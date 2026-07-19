@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "compatibilityLevel": "JAVA_25",
+  "package": "org.ladysnake.satin.mixin.client",
+  "mixins": [
+    "event.GameRendererMixin",
+    "event.LevelExtractorMixin",
+    "event.MinecraftClientMixin",
+    "event.ShaderLoaderMixin",
+    "event.WorldRendererMixin",
+    "gl.AccessiblePassesShaderEffect",
+    "gl.CustomFormatFramebufferMixin",
+    "gl.DepthFramebufferMixin",
+    "gl.PostEffectPassMixin",
+    "render.RenderLayerDrawMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

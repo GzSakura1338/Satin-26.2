@@ -1,0 +1,38 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "satindepthtest:post/rainbow_ping",
+      "inputs": [
+        { "sampler_name": "In", "target": "minecraft:main" },
+        { "sampler_name": "Depth", "target": "minecraft:main", "use_depth_buffer": true }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "PingConfig": [
+          { "name": "InverseTransformMatrix", "type": "matrix4x4", "value": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+          { "name": "ViewPort", "type": "vec4", "value": [ 0.0, 0.0, 1080.0, 720.0 ] },
+          { "name": "CameraPosition", "type": "vec3", "value": [ 0.0, 0.0, 0.0 ] },
+          { "name": "Center", "type": "vec3", "value": [ 0.0, 0.0, 0.0 ] },
+          { "name": "STime", "type": "float", "value": 1.0 }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        { "sampler_name": "In", "target": "swap" }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          { "name": "ColorModulate", "type": "vec4", "value": [ 1.0, 1.0, 1.0, 1.0 ] }
+        ]
+      }
+    }
+  ]
+}

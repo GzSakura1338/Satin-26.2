@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "satintestcore",
+  "version": "1.0.0",
+  "name": "Satin Test Core",
+  "description": "Core features for all test mods",
+  "license": "LGPL-3.0-or-later",
+  "authors": [
+    "Pyrofab"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "org.ladysnake.satintestcore.SatinTestCore"
+    ],
+    "client": [
+      "org.ladysnake.satinrenderlayer.SatinRenderLayerTest::onInitializeClient",
+      "org.ladysnake.satindepthtest.SatinDepthTest",
+      "org.ladysnake.satinbasictest.SatinBasicTest"
+    ],
+    "fabric-client-gametest": [
+      "org.ladysnake.satintestcore.SatinClientGameTest"
+    ]
+  },
+  "depends": {
+    "satin": "*",
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    {
+      "environment": "client",
+      "config": "mixins.satintestcore.json"
+    }
+  ]
+}

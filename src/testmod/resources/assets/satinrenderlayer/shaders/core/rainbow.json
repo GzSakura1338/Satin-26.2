@@ -1,0 +1,18 @@
+{
+  "vertex": "satinrenderlayer:core/rainbow",
+  "fragment": "satinrenderlayer:core/rainbow",
+  "samplers": [
+    { "name": "Sampler0" },
+    { "name": "Sampler1" },
+    { "name": "Sampler2" }
+  ],
+  "uniforms": {
+    "SatinRainbow": [
+      { "name": "STime", "type": "float", "value": 1.0 }
+    ]
+  },
+  "blend": { "preset": "TRANSLUCENT" },
+  "cull": true,
+  "depth_test": "LEQUAL",
+  "depth_write": true
+}

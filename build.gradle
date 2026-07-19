@@ -1,0 +1,119 @@
+plugins {
+    // Use the fully-qualified non-remap plugin id: `net.fabricmc.fabric-loom` targets unobfuscated
+    // Minecraft (26.x) and lets us omit the `mappings` dependency, whereas the short `fabric-loom`
+    // id resolves to the remap variant that still requires mappings. Matches Fabric's 26.2 template.
+    id 'net.fabricmc.fabric-loom' version "1.17-SNAPSHOT"
+    id 'maven-publish'
+}
+
+base {
+    archivesName = project.archives_base_name
+}
+group = project.maven_group
+version = project.mod_version
+
+sourceSets {
+    testmod {
+        compileClasspath += main.compileClasspath
+        runtimeClasspath += main.runtimeClasspath
+    }
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/satin.accesswidener")
+
+    runs {
+        testmodClient {
+            client()
+            name = "Testmod Client"
+            source sourceSets.testmod
+        }
+
+        // Renders the test shaders in a real world. Loading a shader only parses its json - nothing
+        // is compiled or uploaded until something draws - so this is what actually proves the port.
+        clientGametest {
+            client()
+            name = "Client Game Test"
+            source sourceSets.testmod
+            vmArg "-Dfabric.client.gametest"
+            runDir "build/run/clientGametest"
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = 'Terraformers'
+        url = 'https://maven.terraformersmc.com/'
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+dependencies {
+    // To change the versions see the gradle.properties file
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // Minecraft 26.x ships unobfuscated (official names are baked into the jar), so there is no
+    // mappings dependency and loom does no mod remapping - hence plain `implementation`, not
+    // `modImplementation`. 1.21.11 was the last obfuscated version.
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    compileOnly "org.jetbrains:annotations:${jb_annotations_version}"
+    compileOnly "com.google.code.findbugs:jsr305:${findbugs_version}"
+    compileOnly "org.apiguardian:apiguardian-api:${apiguardian_version}"
+
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+
+    testmodCompileOnly "org.jetbrains:annotations:${jb_annotations_version}"
+    testmodImplementation sourceSets.main.output
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = "UTF-8"
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+
+    repositories {
+        mavenLocal()
+    }
+}
