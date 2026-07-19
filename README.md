@@ -127,7 +127,7 @@ The `ManagedFramebuffer` and `ManagedCoreShader` classes have methods to obtain 
 The clone draws into the `ManagedFramebuffer` for the former, or with the custom render pipeline for the latter. This can
 be notably used to render custom effects on entities and block entities.
 
-For examples of entities using those, see [the relevant test mod](https://github.com/Ladysnake/Satin/blob/master/test_mods/render-layer/src/main/java/ladysnake/satinrenderlayer/).
+For examples of entities using those, see [the relevant test mod](src/testmod/java/org/ladysnake/satinrenderlayer/).
 
 **Regular blocks do not support custom render layers.** For advanced shader materials, you should consider using
 an alternative renderer like [Canvas](https://github.com/grondag/canvas).
@@ -154,4 +154,4 @@ and the moment it starts rendering HUD's and GUI's
 
 ## Full documentation
 
-This [repository's wiki](https://github.com/Ladysnake/Satin/wiki) provides documentation to write and use shaders with Satin API.
+Upstream's [wiki](https://github.com/Ladysnake/Satin/wiki) provides documentation for Satin's API concepts (written against Satin 1.x/2.x; some details have changed — see `changelog.md`).
